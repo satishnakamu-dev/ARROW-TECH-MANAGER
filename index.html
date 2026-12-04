@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ARROW TECH" />
+  <title>ARROW TECHNOLOGY — Service & Field Manager</title>
+  <!-- Genuine ARROW TECHNOLOGY Logo Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Crect width='140' height='140' rx='26' fill='%23ffffff'/%3E%3Cg transform='translate(10,6)'%3E%3Cpath d='M36 68 A24 24 0 1 1 82 54' fill='none' stroke='%23d97706' stroke-width='5' stroke-dasharray='7 4'/%3E%3Cpath d='M60 12 L26 84 H44 L51 68 H69 L76 84 H94 L60 12 Z' fill='%231e3a8a'/%3E%3Cpath d='M54 54 H66 L60 39 Z' fill='%23ffffff'/%3E%3Cpath d='M32 76 Q64 66 96 42 L91 36 L108 38 L100 53 L96 47 Q66 72 32 76 Z' fill='%23d97706'/%3E%3Ctext x='60' y='103' text-anchor='middle' font-family='Arial Black, sans-serif' font-weight='900' font-size='15' fill='%231e3a8a'%3EARROW%3C/text%3E%3Ctext x='60' y='115' text-anchor='middle' font-family='Arial, sans-serif' font-weight='700' font-size='8' letter-spacing='1.5' fill='%230f172a'%3ETECHNOLOGY%3C/text%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --brand-blue: #1e3a8a;
+      --gold: #d97706;
+      --crimson: #b91c1c;
+      --green: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Gujarati', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 92px;
+    }
+
+    .en-tag { font-family: 'Inter', sans-serif; }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 12px 15px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .brand-text .tagline {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #fbbf24;
+      letter-spacing: 0.2px;
+    }
+
+    .status-line {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .dot.offline { background: #f59e0b; }
+
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: 'Inter', 'Noto Sans Gujarati', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .icon-pill.sync-live {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 13px;
+    }
+
+    /* Live Activity Notification Strip */
+    .live-feed-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+    }
+
+    .live-feed-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .alert-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--crimson);
+      color: #7f1d1d;
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+    }
+
+    .kpi-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: 0 2px 7px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sec-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .card-sub-en {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-family: 'Inter', 'Noto Sans Gujarati', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--crimson); color: #fff; }
+    .btn-soft { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Filter Pills */
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* List Items */
+    .item-box {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--navy);
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 9px;
+      background: #fff;
+    }
+
+    .item-box.urgent { border-left-color: var(--crimson); background: #fffafa; }
+    .item-box.done { opacity: 0.72; border-left-color: var(--green); background: #f8fafc; }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-title { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+
+    .badge {
+      font-family: 'Inter', 'Noto Sans Gujarati', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .badge-time { background: #fef3c7; color: #92400e; }
+    .badge-pending { background: #fee2e2; color: #991b1b; }
+    .badge-done { background: #dcfce7; color: #166534; }
+    .badge-who { background: #e0e7ff; color: #3730a3; }
+
+    .item-meta { font-size: 12.5px; color: #475569; margin-top: 5px; }
+    .item-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .empty-msg { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 13px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 70;
+      box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px 7px;
+      font-family: 'Inter', 'Noto Sans Gujarati', sans-serif;
+      color: #64748b;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn.active { color: var(--navy); background: #fef3c7; }
+    .nav-btn.active svg { stroke: var(--gold); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 18px 16px 28px;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+
+    .close-x {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Inter', 'Noto Sans Gujarati', sans-serif;
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .field textarea { min-height: 70px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .machine-row { display: flex; gap: 6px; margin-bottom: 7px; }
+    .hidden { display: none !important; }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .role-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .role-btn.selected {
+      border-color: var(--gold);
+      background: #fef3c7;
+      color: var(--navy);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.22s ease;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    #pdfExportArea {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 794px;
+      background: #fff;
+      color: #0f172a;
+      font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
+      padding: 26px 32px;
+    }
+
+    .pdf-top {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid #d97706;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .pdf-top h2 { margin: 0; font-family: 'Inter', sans-serif; font-size: 21px; color: #fbbf24; }
+    .pdf-top p { margin: 2px 0 0; font-family: 'Inter', sans-serif; font-size: 11.5px; color: #e2e8f0; }
+
+    .pdf-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+    .pdf-tbl th, .pdf-tbl td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+    .pdf-tbl th { background: #f1f5f9; font-weight: 800; color: #0f172a; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER WITH GENUINE ARROW TECHNOLOGY LOGO -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-logo-box" aria-label="ARROW TECHNOLOGY Logo">
+          <svg width="46" height="46" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Gear Arc behind 'A' -->
+            <circle cx="58" cy="52" r="26" stroke="#d97706" stroke-width="5.5" stroke-dasharray="7 4.5"/>
+            <!-- Bold Navy Blue 'A' -->
+            <path d="M58 14 L25 82 H42 L49 66 H67 L74 82 H91 L58 14 Z" fill="#1e3a8a"/>
+            <!-- Inner Cutout of 'A' -->
+            <path d="M52 53 H64 L58 38 Z" fill="#ffffff"/>
+            <!-- Swooshing Golden-Orange Arrow through 'A' -->
+            <path d="M26 73 Q60 64 93 39 L88 33 L106 35 L98 51 L93 45 Q62 71 26 73 Z" fill="#d97706"/>
+            <!-- Genuine Brand Typography -->
+            <text x="60" y="99" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="0.6" fill="#1e3a8a">ARROW</text>
+            <text x="60" y="112" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.2" letter-spacing="1.6" fill="#0f172a">TECHNOLOGY</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ARROW TECHNOLOGY</h1>
+          <div class="tagline">Industrial Maintenance & Service Operations</div>
+          <div class="status-line">
+            <span class="dot" id="netDot"></span>
+            <span id="syncStatusBadge">Team Sync</span>
+            <span>•</span>
+            <span id="activeUserLabel" style="color:#fbbf24;font-weight:700;">Satishbhai</span>
+          </div>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button class="icon-pill" id="jointBtn" onclick="openJointModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span id="jointBtnText">Team Sync</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- LIVE ACTIVITY NOTIFICATION FEED -->
+    <div id="liveFeedBox" class="live-feed-box hidden">
+      <div class="live-feed-head">
+        <span>🔔 Live Team Update</span>
+        <button class="btn btn-soft btn-sm" style="padding:2px 8px;font-size:11px;" onclick="dismissLiveFeed()">OK</button>
+      </div>
+      <div id="liveFeedText"></div>
+    </div>
+
+    <!-- BILLING REMINDER BANNER -->
+    <div id="billingAlertBox" class="alert-banner hidden">
+      <div><strong>Billing Reminder:</strong> <span id="billingAlertMsg"></span></div>
+      <button class="btn btn-red btn-sm" onclick="switchTab('billing')">Check</button>
+    </div>
+
+    <!-- KPI COUNTERS -->
+    <div class="kpi-grid">
+      <div class="kpi-card" onclick="switchTab('schedule')">
+        <div class="kpi-num" id="kpiCalls">0</div>
+        <div class="kpi-lbl">આજના કામ</div>
+      </div>
+      <div class="kpi-card" onclick="switchTab('orders')">
+        <div class="kpi-num" id="kpiOrders">0</div>
+        <div class="kpi-lbl">ઓર્ડર બાકી</div>
+      </div>
+      <div class="kpi-card" onclick="switchTab('followup')">
+        <div class="kpi-num" id="kpiFollowup">0</div>
+        <div class="kpi-lbl">ફોલો-અપ</div>
+      </div>
+      <div class="kpi-card" onclick="switchTab('billing')">
+        <div class="kpi-num" id="kpiBilling" style="color:#b91c1c;">0</div>
+        <div class="kpi-lbl">બિલ બાકી</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: SCHEDULE & CALLS -->
+    <section id="sec-schedule">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="sec-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title">શેડ્યુલ અને કોલ લોગ</h2>
+              <div class="card-sub-en">Daily Schedule & Call Log</div>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="openCallModal()">+ નવો કોલ / કામ</button>
+        </div>
+
+        <div class="pill-row">
+          <button class="pill active" id="fltToday" onclick="setCallFilter('today')">આજના કામ</button>
+          <button class="pill" id="fltUpcoming" onclick="setCallFilter('upcoming')">આગળના બાકી</button>
+          <button class="pill" id="fltDone" onclick="setCallFilter('done')">પૂર્ણ થયેલા</button>
+          <button class="btn btn-soft btn-sm" style="margin-left:auto;" onclick="manualSyncNow()">🔄 Sync</button>
+        </div>
+
+        <div id="callsContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ON-SITE WORK LOG -->
+    <section id="sec-work" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="sec-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title">સાઈટ કામ અને મશીન નોંધ</h2>
+              <div class="card-sub-en">On-Site Work Log (Multi-Machine)</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openWorkModal()">+ સાઈટ કામ</button>
+        </div>
+
+        <div class="field" style="margin-bottom:10px;">
+          <input type="text" id="workSearch" placeholder="કંપની કે મશીનના નામથી શોધો..." oninput="renderWork()" />
+        </div>
+
+        <div id="workContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CUSTOMER PARTS / ORDERS -->
+    <section id="sec-orders" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="sec-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title">કસ્ટમરે મંગાવેલી વસ્તુઓ</h2>
+              <div class="card-sub-en">Customer Parts & Orders</div>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="openOrderModal()">+ નવો ઓર્ડર</button>
+        </div>
+
+        <div id="ordersContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: OUTWARD FOLLOW-UP -->
+    <section id="sec-followup" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="sec-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title">બહાર આપેલી વસ્તુનો ફોલો-અપ</h2>
+              <div class="card-sub-en">Outward Items & Follow-up</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openFollowModal()">+ વસ્તુ નોંધો</button>
+        </div>
+
+        <div id="followupContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BILLING REMINDER & PDF REPORTS -->
+    <section id="sec-billing" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="sec-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title">બિલિંગ રિમાઇન્ડર</h2>
+              <div class="card-sub-en">Billing Status Reminder Only</div>
+            </div>
+          </div>
+          <span class="badge badge-pending" id="billingMonthBadge"></span>
+        </div>
+
+        <p style="font-size:12.5px;color:#475569;margin:0 0 12px;">
+          સાઈટ કામના આધારે કંપની મુજબ બિલ બન્યું કે બનાવવાનું બાકી છે તેનું રિમાઇન્ડર:
+        </p>
+
+        <div id="billingContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="sec-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div>
+              <h2 class="card-title">રિપોર્ટ PDF ડાઉનલોડ</h2>
+              <div class="card-sub-en">Daily, Weekly & Monthly PDF Reports</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <button class="btn btn-red" onclick="downloadReportPDF('daily')">Daily Report PDF</button>
+          <button class="btn btn-primary" onclick="downloadReportPDF('weekly')">Weekly Report PDF</button>
+          <button class="btn btn-gold" onclick="downloadReportPDF('monthly')">Monthly Report PDF</button>
+          <button class="btn btn-soft" onclick="downloadReportPDF('billing')">Billing Status PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-schedule" onclick="switchTab('schedule')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Schedule</span>
+    </button>
+    <button class="nav-btn" id="nav-work" onclick="switchTab('work')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Site Work</span>
+    </button>
+    <button class="nav-btn" id="nav-orders" onclick="switchTab('orders')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span>Orders</span>
+    </button>
+    <button class="nav-btn" id="nav-followup" onclick="switchTab('followup')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      <span>Follow-up</span>
+    </button>
+    <button class="nav-btn" id="nav-billing" onclick="switchTab('billing')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+      <span>Billing</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: TEAM SYNC SETUP (PROFESSIONAL) -->
+  <div class="modal-backdrop" id="jointModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Team Live Sync Settings</h3>
+        <button class="close-x" onclick="closeModal('jointModal')">×</button>
+      </div>
+
+      <div class="field">
+        <label>1. Select Active Engineer / User</label>
+        <div class="role-grid">
+          <div class="role-btn" id="roleSatish" onclick="selectRole('Satishbhai')">Satishbhai<br/><small style="font-weight:500;">(Electrical Division)</small></div>
+          <div class="role-btn" id="roleAshok" onclick="selectRole('Ashokbhai')">Ashokbhai<br/><small style="font-weight:500;">(Mechanical Division)</small></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>2. Team Sync Workspace ID</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="jointRoomInput" placeholder="arrowtech-team-sync" />
+          <button class="btn btn-primary btn-sm" onclick="connectJointRoom()">Connect</button>
+        </div>
+        <small style="color:#64748b;display:block;margin-top:4px;">
+          Both devices stay automatically synchronized in real time using the same Workspace ID.
+        </small>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <button class="btn btn-soft" onclick="shareJointLinkWA()">📲 Share App Link</button>
+        <button class="btn btn-soft" onclick="exportBackupJSON()">💾 Export Backup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CALL / SCHEDULE -->
+  <div class="modal-backdrop" id="callModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>નવો કોલ / કામ શેડ્યુલ</h3>
+        <button class="close-x" onclick="closeModal('callModal')">×</button>
+      </div>
+      <div class="field">
+        <label>કંપની / કસ્ટમરનું નામ *</label>
+        <input type="text" id="cCompany" placeholder="દા.ત. Shree Casting Pvt Ltd" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>તારીખ *</label>
+          <input type="date" id="cDate" />
+        </div>
+        <div class="field">
+          <label>સમય (Reminder) *</label>
+          <input type="time" id="cTime" />
+        </div>
+      </div>
+      <div class="field">
+        <label>મશીન / ફોન નંબર</label>
+        <input type="text" id="cMachine" placeholder="Induction Furnace / 98xxxxxxx" />
+      </div>
+      <div class="field">
+        <label>કમ્પ્લેન / કરવાનું કામ *</label>
+        <textarea id="cIssue" placeholder="શું કામ કરવાનું છે તેની નોંધ..."></textarea>
+      </div>
+      <div class="field">
+        <label>Assigned Engineer</label>
+        <select id="cAssign">
+          <option value="Ashokbhai & Satishbhai">Ashokbhai & Satishbhai</option>
+          <option value="Ashokbhai (Mechanical)">Ashokbhai (Mechanical)</option>
+          <option value="Satishbhai (Electrical)">Satishbhai (Electrical)</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" style="width:100%;" onclick="saveCall()">Save & Sync Schedule</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD ON-SITE WORK -->
+  <div class="modal-backdrop" id="workModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>સાઈટ કામ એન્ટ્રી (On-Site Work)</h3>
+        <button class="close-x" onclick="closeModal('workModal')">×</button>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>કંપનીનું નામ *</label>
+          <input type="text" id="wCompany" placeholder="Company Name" />
+        </div>
+        <div class="field">
+          <label>તારીખ *</label>
+          <input type="date" id="wDate" />
+        </div>
+      </div>
+      <div class="field">
+        <label>રિપેર કરેલા મશીન અને કામ *</label>
+        <div id="wMachinesList">
+          <div class="machine-row">
+            <input type="text" class="w-mach-name" placeholder="મશીન (દા.ત. Shot Blasting)" />
+            <input type="text" class="w-mach-work" placeholder="કરેલું કામ / પાર્ટ" />
+          </div>
+        </div>
+        <button class="btn btn-soft btn-sm" style="margin-top:4px;" onclick="addMachineRow()">+ બીજું મશીન ઉમેરો</button>
+      </div>
+      <div class="field">
+        <label>વધારાની નોંધ</label>
+        <input type="text" id="wNotes" placeholder="કોઈ ખાસ નોંધ હોય તો..." />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveWork()">Save Site Work</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CUSTOMER ORDER -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>કસ્ટમરે મંગાવેલી વસ્તુ</h3>
+        <button class="close-x" onclick="closeModal('orderModal')">×</button>
+      </div>
+      <div class="field">
+        <label>કંપનીનું નામ *</label>
+        <input type="text" id="oCompany" placeholder="Company Name" />
+      </div>
+      <div class="field">
+        <label>મંગાવેલી વસ્તુ / પાર્ટ *</label>
+        <input type="text" id="oItem" placeholder="Contactor / Relay / Bearing / Valve..." />
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="oStatus">
+          <option value="To Order">મંગાવવાનું બાકી (To Order)</option>
+          <option value="Received - To Deliver">આવી ગયું - લઈ જવાનું બાકી</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" style="width:100%;" onclick="saveOrder()">Save Order</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD FOLLOW-UP -->
+  <div class="modal-backdrop" id="followModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>બહાર આપેલી વસ્તુનો ફોલો-અપ</h3>
+        <button class="close-x" onclick="closeModal('followModal')">×</button>
+      </div>
+      <div class="field">
+        <label>વસ્તુ / મશીન / મોટર *</label>
+        <input type="text" id="fItem" placeholder="દા.ત. 5HP Motor / Panel / Tool" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>કોને આપ્યું? *</label>
+          <input type="text" id="fPerson" placeholder="Party / Technician Name" />
+        </div>
+        <div class="field">
+          <label>ફોલો-અપ તારીખ *</label>
+          <input type="date" id="fDate" />
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveFollowup()">Save Follow-up</button>
+    </div>
+  </div>
+
+  <div id="pdfExportArea"></div>
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const DB_KEY = 'arrow_tech_joint_db_v4';
+    const USER_KEY = 'arrow_tech_user_role_v4';
+    const ROOM_KEY = 'arrow_tech_room_code_v4';
+    const LAST_EVENT_KEY = 'arrow_tech_last_event_id_v4';
+
+    const DEFAULT_ROOM = 'arrowtech-rajkot-90162-91738';
+
+    let callFilter = 'today';
+    let notifiedIds = new Set();
+
+    const defaultDB = {
+      updatedAt: 0,
+      lastEvent: null,
+      calls: [],
+      work: [],
+      orders: [],
+      followups: [],
+      billingDone: {}
+    };
+
+    function getUserRole() {
+      return localStorage.getItem(USER_KEY) || 'Satishbhai';
+    }
+
+    function getRoomCode() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const fromUrl = urlParams.get('room');
+      if (fromUrl) {
+        localStorage.setItem(ROOM_KEY, fromUrl.trim());
+        return fromUrl.trim();
+      }
+      return localStorage.getItem(ROOM_KEY) || DEFAULT_ROOM;
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return structuredClone(defaultDB);
+        return Object.assign(structuredClone(defaultDB), JSON.parse(raw));
+      } catch {
+        return structuredClone(defaultDB);
+      }
+    }
+
+    let db = loadDB();
+    const SYNC_CHANNEL = () => 'arrowtech_sync_' + getRoomCode().replace(/[^a-zA-Z0-9_-]/g, '_');
+
+    async function pushToCloud(eventMsg) {
+      const actor = getUserRole();
+      const evt = {
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        actor: actor,
+        message: eventMsg,
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      };
+      db.updatedAt = Date.now();
+      db.lastEvent = evt;
+      localStorage.setItem(LAST_EVENT_KEY, evt.id);
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      refreshAll();
+
+      if (!navigator.onLine) return;
+      try {
+        await fetch(`https://ntfy.sh/${SYNC_CHANNEL()}`, {
+          method: 'POST',
+          headers: {
+            'Title': `ARROW TECHNOLOGY (${actor})`,
+            'Priority': 'high',
+            'Tags': 'wrench'
+          },
+          body: JSON.stringify({
+            text: `${actor}: ${eventMsg}`,
+            state: db
+          })
+        });
+      } catch (e) {
+        console.warn('Cloud push deferred (offline):', e);
+      }
+    }
+
+    async function pullFromCloud(silent = true) {
+      if (!navigator.onLine) {
+        updateSyncUI(false, false);
+        return;
+      }
+      try {
+        const resp = await fetch(`https://ntfy.sh/${SYNC_CHANNEL()}/json?poll=1&since=24h`);
+        if (!resp.ok) throw new Error('Poll failed');
+        const rawText = await resp.text();
+        const lines = rawText.trim().split('\n').filter(Boolean);
+        let latestState = null;
+        for (const line of lines) {
+          try {
+            const obj = JSON.parse(line);
+            if (obj.message) {
+              const payload = JSON.parse(obj.message);
+              if (payload && payload.state && payload.state.updatedAt) {
+                if (!latestState || payload.state.updatedAt > latestState.updatedAt) {
+                  latestState = payload.state;
+                }
+              }
+            }
+          } catch {}
+        }
+
+        updateSyncUI(true, true);
+
+        if (latestState && latestState.updatedAt > (db.updatedAt || 0)) {
+          db = Object.assign(structuredClone(defaultDB), latestState);
+          localStorage.setItem(DB_KEY, JSON.stringify(db));
+          refreshAll();
+
+          const lastSeenId = localStorage.getItem(LAST_EVENT_KEY);
+          if (db.lastEvent && db.lastEvent.id !== lastSeenId) {
+            localStorage.setItem(LAST_EVENT_KEY, db.lastEvent.id);
+            triggerJointNotification(db.lastEvent);
+          }
+        } else if (!silent) {
+          showToast('✅ All devices synced');
+        }
+      } catch (e) {
+        updateSyncUI(navigator.onLine, false);
+      }
+    }
+
+    function triggerJointNotification(evt) {
+      const fullText = `${evt.actor} updated (${evt.time}): ${evt.message}`;
+      document.getElementById('liveFeedBox').classList.remove('hidden');
+      document.getElementById('liveFeedText').textContent = fullText;
+      playBeep();
+      showToast('🔔 ' + fullText);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('ARROW TECHNOLOGY — Live Update', { body: fullText });
+      }
+    }
+
+    function dismissLiveFeed() {
+      document.getElementById('liveFeedBox').classList.add('hidden');
+    }
+
+    function manualSyncNow() {
+      showToast('🔄 Syncing...');
+      pullFromCloud(false);
+    }
+
+    function updateSyncUI(online, connected) {
+      const dot = document.getElementById('netDot');
+      const badge = document.getElementById('syncStatusBadge');
+      const btn = document.getElementById('jointBtn');
+      const btnTxt = document.getElementById('jointBtnText');
+      if (online && connected) {
+        dot.classList.remove('offline');
+        badge.textContent = 'Live Sync';
+        btn.classList.add('sync-live');
+        btnTxt.textContent = 'Live Sync';
+      } else if (online) {
+        dot.classList.remove('offline');
+        badge.textContent = 'Online';
+        btn.classList.remove('sync-live');
+      } else {
+        dot.classList.add('offline');
+        badge.textContent = 'Offline Mode';
+        btn.classList.remove('sync-live');
+      }
+    }
+
+    // Service Worker for Offline App Launch
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        const CACHE_NAME = 'arrow-tech-joint-v4';
+        self.addEventListener('install', event => {
+          event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll([self.location.href])));
+          self.skipWaiting();
+        });
+        self.addEventListener('fetch', event => {
+          if (event.request.method !== 'GET' || event.request.url.includes('ntfy.sh')) return;
+          event.respondWith(
+            caches.match(event.request).then(cached => cached || fetch(event.request).then(resp => {
+              const copy = resp.clone();
+              caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
+              return resp;
+            }).catch(() => cached))
+          );
+        });
+      `;
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function currentMonthKey() {
+      return todayISO().slice(0, 7);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function switchTab(tab) {
+      ['schedule', 'work', 'orders', 'followup', 'billing'].forEach(t => {
+        document.getElementById('sec-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // Team Sync Modal Controls
+    function openJointModal() {
+      const role = getUserRole();
+      document.getElementById('roleSatish').classList.toggle('selected', role === 'Satishbhai');
+      document.getElementById('roleAshok').classList.toggle('selected', role === 'Ashokbhai');
+      document.getElementById('jointRoomInput').value = getRoomCode();
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
+      openModal('jointModal');
+    }
+
+    function selectRole(role) {
+      localStorage.setItem(USER_KEY, role);
+      document.getElementById('activeUserLabel').textContent = role;
+      document.getElementById('roleSatish').classList.toggle('selected', role === 'Satishbhai');
+      document.getElementById('roleAshok').classList.toggle('selected', role === 'Ashokbhai');
+      showToast(`Active User: ${role}`);
+    }
+
+    function connectJointRoom() {
+      const code = document.getElementById('jointRoomInput').value.trim();
+      if (!code) return;
+      localStorage.setItem(ROOM_KEY, code);
+      closeModal('jointModal');
+      showToast('🔗 Team Sync Connected!');
+      pullFromCloud(false);
+    }
+
+    function shareJointLinkWA() {
+      const room = getRoomCode();
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?room=${encodeURIComponent(room)}`;
+      const msg = encodeURIComponent(`ARROW TECHNOLOGY — Service & Field Manager App:\nOpen this link in Chrome and tap 'Add to Home screen' to sync schedules and updates live:\n${shareUrl}`);
+      window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+    }
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.22, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } catch {}
+    }
+
+    function checkTimeReminders() {
+      const now = new Date();
+      const tStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const dStr = todayISO();
+      db.calls.forEach(c => {
+        if (!c.done && c.date === dStr && c.time === tStr && !notifiedIds.has(c.id)) {
+          notifiedIds.add(c.id);
+          playBeep();
+          showToast(`⏰ ${c.time} — ${c.company}: ${c.issue}`);
+        }
+      });
+    }
+
+    // CALLS / SCHEDULE
+    function openCallModal() {
+      document.getElementById('cCompany').value = '';
+      document.getElementById('cDate').value = todayISO();
+      document.getElementById('cTime').value = '10:00';
+      document.getElementById('cMachine').value = '';
+      document.getElementById('cIssue').value = '';
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
+      openModal('callModal');
+    }
+
+    function saveCall() {
+      const company = document.getElementById('cCompany').value.trim();
+      const date = document.getElementById('cDate').value;
+      const time = document.getElementById('cTime').value;
+      const machine = document.getElementById('cMachine').value.trim();
+      const issue = document.getElementById('cIssue').value.trim();
+      const assign = document.getElementById('cAssign').value;
+      if (!company || !date || !issue) {
+        showToast('કૃપા કરીને કંપની, તારીખ અને કામ લખો.');
+        return;
+      }
+      db.calls.unshift({
+        id: Date.now(),
+        company, date, time, machine, issue, assign,
+        addedBy: getUserRole(),
+        done: false
+      });
+      closeModal('callModal');
+      pushToCloud(`New Schedule — ${company} (${date} ${time}): ${issue}`);
+      showToast('✅ Saved & Synced!');
+    }
+
+    function setCallFilter(f) {
+      callFilter = f;
+      ['today', 'upcoming', 'done'].forEach(k => {
+        document.getElementById('flt' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('active', k === f);
+      });
+      renderCalls();
+    }
+
+    function toggleCallDone(id) {
+      const item = db.calls.find(x => x.id === id);
+      if (item) {
+        item.done = !item.done;
+        pushToCloud(`${item.company} marked ${item.done ? 'Completed' : 'Reopened'}.`);
+      }
+    }
+
+    function rescheduleCall(id) {
+      const item = db.calls.find(x => x.id === id);
+      if (!item) return;
+      const newTime = prompt('નવો સમય (HH:MM) દાખલ કરો:', item.time || '15:00');
+      if (!newTime) return;
+      item.time = newTime;
+      pushToCloud(`${item.company} rescheduled to ${newTime}.`);
+      const msg = encodeURIComponent(`Namaste Sir, ARROW TECHNOLOGY. Due to an urgent site visit, our service team will reach ${item.company} at ${newTime}. Thank you for your cooperation.`);
+      window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+    }
+
+    function deleteCall(id) {
+      const item = db.calls.find(x => x.id === id);
+      db.calls = db.calls.filter(x => x.id !== id);
+      pushToCloud(`Removed schedule entry for ${item ? item.company : 'client'}.`);
+    }
+
+    function renderCalls() {
+      const box = document.getElementById('callsContainer');
+      const td = todayISO();
+      let list = db.calls.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      if (callFilter === 'today') list = list.filter(x => !x.done && x.date <= td);
+      else if (callFilter === 'upcoming') list = list.filter(x => !x.done && x.date > td);
+      else if (callFilter === 'done') list = list.filter(x => x.done);
+
+      if (!list.length) {
+        box.innerHTML = `<div class="empty-msg">આ લિસ્ટમાં કોઈ એન્ટ્રી નથી.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(c => {
+        const matchedOrders = db.orders.filter(o => o.status !== 'Delivered' && o.company.toLowerCase() === c.company.toLowerCase());
+        const orderHint = matchedOrders.length
+          ? `<div style="margin-top:6px;font-size:12px;color:#92400e;background:#fef3c7;padding:5px 8px;border-radius:7px;"><strong>Order Alert:</strong> ${matchedOrders.map(m => esc(m.item)).join(', ')}</div>`
+          : '';
+        return `
+          <div class="item-box ${c.done ? 'done' : ''}">
+            <div class="item-top">
+              <div class="item-title">${esc(c.company)}</div>
+              <span class="badge ${c.done ? 'badge-done' : 'badge-time'}">${esc(c.date)} • ${esc(c.time || '--:--')}</span>
+            </div>
+            <div class="item-meta">
+              ${c.machine ? `<strong>Machine/Contact:</strong> ${esc(c.machine)}<br/>` : ''}
+              <strong>Work:</strong> ${esc(c.issue)}<br/>
+              <span class="badge badge-who" style="margin-top:4px;display:inline-block;">By: ${esc(c.addedBy || 'Team')}</span>
+            </div>
+            ${orderHint}
+            <div class="item-actions">
+              <button class="btn btn-green btn-sm" onclick="toggleCallDone(${c.id})">${c.done ? 'Reopen' : 'Done'}</button>
+              ${!c.done ? `<button class="btn btn-soft btn-sm" onclick="rescheduleCall(${c.id})">Reschedule & WA</button>` : ''}
+              <button class="btn btn-soft btn-sm" style="color:#b91c1c;" onclick="deleteCall(${c.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ON-SITE WORK LOG
+    function openWorkModal() {
+      document.getElementById('wCompany').value = '';
+      document.getElementById('wDate').value = todayISO();
+      document.getElementById('wNotes').value = '';
+      document.getElementById('wMachinesList').innerHTML = `
+        <div class="machine-row">
+          <input type="text" class="w-mach-name" placeholder="મશીન (દા.ત. Shot Blasting)" />
+          <input type="text" class="w-mach-work" placeholder="કરેલું કામ / પાર્ટ" />
+        </div>
+      `;
+      openModal('workModal');
+    }
+
+    function addMachineRow() {
+      const div = document.createElement('div');
+      div.className = 'machine-row';
+      div.innerHTML = `
+        <input type="text" class="w-mach-name" placeholder="બીજું મશીન" />
+        <input type="text" class="w-mach-work" placeholder="કરેલું કામ / પાર્ટ" />
+      `;
+      document.getElementById('wMachinesList').appendChild(div);
+    }
+
+    function saveWork() {
+      const company = document.getElementById('wCompany').value.trim();
+      const date = document.getElementById('wDate').value || todayISO();
+      const notes = document.getElementById('wNotes').value.trim();
+      const names = Array.from(document.querySelectorAll('.w-mach-name')).map(i => i.value.trim());
+      const works = Array.from(document.querySelectorAll('.w-mach-work')).map(i => i.value.trim());
+      const machines = [];
+      for (let i = 0; i < names.length; i++) {
+        if (names[i] || works[i]) machines.push({ machine: names[i] || 'General Machine', work: works[i] || 'Service' });
+      }
+      if (!company || !machines.length) {
+        showToast('કંપની અને ઓછામાં ઓછું એક મશીન/કામ લખો.');
+        return;
+      }
+      db.work.unshift({ id: Date.now(), company, date, machines, notes, addedBy: getUserRole() });
+      closeModal('workModal');
+      pushToCloud(`Site Work Logged — ${company} (${machines.map(m => m.machine).join(', ')})`);
+      showToast('✅ Site Work Synced!');
+    }
+
+    function deleteWork(id) {
+      db.work = db.work.filter(x => x.id !== id);
+      pushToCloud('Removed site work entry.');
+    }
+
+    function renderWork() {
+      const box = document.getElementById('workContainer');
+      const q = (document.getElementById('workSearch').value || '').trim().toLowerCase();
+      const list = db.work.filter(w =>
+        w.company.toLowerCase().includes(q) ||
+        w.machines.some(m => m.machine.toLowerCase().includes(q) || m.work.toLowerCase().includes(q))
+      );
+      if (!list.length) {
+        box.innerHTML = `<div class="empty-msg">કોઈ સાઈટ કામની નોંધ નથી.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(w => `
+        <div class="item-box">
+          <div class="item-top">
+            <div class="item-title">${esc(w.company)}</div>
+            <span class="badge badge-time">${esc(w.date)}</span>
+          </div>
+          <div class="item-meta">
+            ${w.machines.map(m => `• <strong>${esc(m.machine)}:</strong> ${esc(m.work)}`).join('<br/>')}
+            ${w.notes ? `<br/><small style="color:#64748b;">Note: ${esc(w.notes)}</small>` : ''}
+            <br/><span class="badge badge-who" style="margin-top:4px;display:inline-block;">By: ${esc(w.addedBy || 'Team')}</span>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-soft btn-sm" style="color:#b91c1c;" onclick="deleteWork(${w.id})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // CUSTOMER ORDERS
+    function openOrderModal() {
+      document.getElementById('oCompany').value = '';
+      document.getElementById('oItem').value = '';
+      document.getElementById('oStatus').value = 'To Order';
+      openModal('orderModal');
+    }
+
+    function saveOrder() {
+      const company = document.getElementById('oCompany').value.trim();
+      const item = document.getElementById('oItem').value.trim();
+      const status = document.getElementById('oStatus').value;
+      if (!company || !item) {
+        showToast('કંપની અને વસ્તુનું નામ લખો.');
+        return;
+      }
+      db.orders.unshift({ id: Date.now(), company, item, status, date: todayISO(), addedBy: getUserRole() });
+      closeModal('orderModal');
+      pushToCloud(`New Order — ${company}: ${item}`);
+      showToast('✅ Order Synced!');
+    }
+
+    function cycleOrderStatus(id) {
+      const o = db.orders.find(x => x.id === id);
+      if (!o) return;
+      if (o.status === 'To Order') o.status = 'Received - To Deliver';
+      else if (o.status === 'Received - To Deliver') o.status = 'Delivered';
+      else o.status = 'To Order';
+      pushToCloud(`${o.company} (${o.item}) status: ${o.status}`);
+    }
+
+    function deleteOrder(id) {
+      db.orders = db.orders.filter(x => x.id !== id);
+      pushToCloud('Removed order entry.');
+    }
+
+    function renderOrders() {
+      const box = document.getElementById('ordersContainer');
+      if (!db.orders.length) {
+        box.innerHTML = `<div class="empty-msg">કોઈ ઓર્ડર નોંધાયેલ નથી.</div>`;
+        return;
+      }
+      box.innerHTML = db.orders.map(o => {
+        const isDone = o.status === 'Delivered';
+        return `
+          <div class="item-box ${isDone ? 'done' : 'urgent'}">
+            <div class="item-top">
+              <div class="item-title">${esc(o.company)}</div>
+              <span class="badge ${isDone ? 'badge-done' : 'badge-pending'}">${esc(o.status)}</span>
+            </div>
+            <div class="item-meta"><strong>Item:</strong> ${esc(o.item)} • <small>${esc(o.date)}</small></div>
+            <div class="item-actions">
+              <button class="btn btn-green btn-sm" onclick="cycleOrderStatus(${o.id})">Update Status</button>
+              <button class="btn btn-soft btn-sm" style="color:#b91c1c;" onclick="deleteOrder(${o.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // OUTWARD FOLLOW-UP
+    function openFollowModal() {
+      document.getElementById('fItem').value = '';
+      document.getElementById('fPerson').value = '';
+      document.getElementById('fDate').value = todayISO();
+      openModal('followModal');
+    }
+
+    function saveFollowup() {
+      const item = document.getElementById('fItem').value.trim();
+      const person = document.getElementById('fPerson').value.trim();
+      const date = document.getElementById('fDate').value || todayISO();
+      if (!item || !person) {
+        showToast('વસ્તુ અને વ્યક્તિ/કંપનીનું નામ લખો.');
+        return;
+      }
+      db.followups.unshift({ id: Date.now(), item, person, date, returned: false });
+      closeModal('followModal');
+      pushToCloud(`Follow-up Added — ${item} (${person})`);
+      showToast('✅ Follow-up Synced!');
+    }
+
+    function toggleFollowup(id) {
+      const f = db.followups.find(x => x.id === id);
+      if (f) {
+        f.returned = !f.returned;
+        pushToCloud(`${f.item} (${f.person}) marked ${f.returned ? 'Returned' : 'Pending'}.`);
+      }
+    }
+
+    function deleteFollowup(id) {
+      db.followups = db.followups.filter(x => x.id !== id);
+      pushToCloud('Removed follow-up entry.');
+    }
+
+    function renderFollowups() {
+      const box = document.getElementById('followupContainer');
+      if (!db.followups.length) {
+        box.innerHTML = `<div class="empty-msg">કોઈ ફોલો-અપ એન્ટ્રી નથી.</div>`;
+        return;
+      }
+      box.innerHTML = db.followups.map(f => `
+        <div class="item-box ${f.returned ? 'done' : 'urgent'}">
+          <div class="item-top">
+            <div class="item-title">${esc(f.item)}</div>
+            <span class="badge ${f.returned ? 'badge-done' : 'badge-pending'}">${f.returned ? 'Returned' : 'Due: ' + esc(f.date)}</span>
+          </div>
+          <div class="item-meta"><strong>Given To:</strong> ${esc(f.person)}</div>
+          <div class="item-actions">
+            <button class="btn btn-green btn-sm" onclick="toggleFollowup(${f.id})">${f.returned ? 'Mark Pending' : 'Returned'}</button>
+            <button class="btn btn-soft btn-sm" style="color:#b91c1c;" onclick="deleteFollowup(${f.id})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // BILLING REMINDER ONLY
+    function getMonthCompanies(mKey) {
+      const set = new Set();
+      db.work.forEach(w => {
+        if ((w.date || '').startsWith(mKey) && w.company) set.add(w.company.trim());
+      });
+      return Array.from(set);
+    }
+
+    function toggleBillStatus(mKey, company) {
+      const key = `${mKey}|${company}`;
+      db.billingDone[key] = !db.billingDone[key];
+      pushToCloud(`${company} (${mKey}) Billing Status: ${db.billingDone[key] ? 'Bill Created' : 'Pending'}`);
+    }
+
+    function renderBilling() {
+      const mKey = currentMonthKey();
+      document.getElementById('billingMonthBadge').textContent = mKey;
+      const companies = getMonthCompanies(mKey);
+      const box = document.getElementById('billingContainer');
+
+      if (!companies.length) {
+        box.innerHTML = `<div class="empty-msg">આ મહિનામાં (${esc(mKey)}) હજુ કોઈ સાઈટ કામ નોંધાયેલ નથી.</div>`;
+        return;
+      }
+
+      box.innerHTML = companies.map(comp => {
+        const key = `${mKey}|${comp}`;
+        const isDone = !!db.billingDone[key];
+        return `
+          <div class="item-box ${isDone ? 'done' : 'urgent'}">
+            <div class="item-top">
+              <div class="item-title">${esc(comp)}</div>
+              <span class="badge ${isDone ? 'badge-done' : 'badge-pending'}">${isDone ? 'Bill Created' : 'Bill Pending'}</span>
+            </div>
+            <div class="item-actions">
+              <button class="btn ${isDone ? 'btn-soft' : 'btn-green'} btn-sm" onclick="toggleBillStatus('${esc(mKey)}', '${esc(comp)}')">
+                ${isDone ? 'Mark Pending' : 'Bill Created (OK)'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateKPIsAndAlerts() {
+      const td = todayISO();
+      const mKey = currentMonthKey();
+      const dayOfMonth = new Date().getDate();
+
+      const todayCalls = db.calls.filter(c => !c.done && c.date <= td).length;
+      const pendingOrders = db.orders.filter(o => o.status !== 'Delivered').length;
+      const openFollow = db.followups.filter(f => !f.returned).length;
+      const companies = getMonthCompanies(mKey);
+      const pendingBills = companies.filter(c => !db.billingDone[`${mKey}|${c}`]).length;
+
+      document.getElementById('kpiCalls').textContent = todayCalls;
+      document.getElementById('kpiOrders').textContent = pendingOrders;
+      document.getElementById('kpiFollowup').textContent = openFollow;
+      document.getElementById('kpiBilling').textContent = pendingBills;
+
+      const alertBox = document.getElementById('billingAlertBox');
+      const alertMsg = document.getElementById('billingAlertMsg');
+      if (pendingBills > 0 && (dayOfMonth === 1 || dayOfMonth >= 27)) {
+        alertBox.classList.remove('hidden');
+        alertMsg.textContent = `${pendingBills} કંપનીના બિલ બનાવવાના બાકી છે (${mKey}).`;
+      } else {
+        alertBox.classList.add('hidden');
+      }
+    }
+
+    // PDF REPORTS (CLEAN BRANDING WITHOUT ADDRESS)
+    function downloadReportPDF(type) {
+      const td = todayISO();
+      const mKey = currentMonthKey();
+      const now = new Date();
+      const weekAgo = new Date(now.getTime() - 7 * 86400000);
+      const weekISO = `${weekAgo.getFullYear()}-${String(weekAgo.getMonth() + 1).padStart(2, '0')}-${String(weekAgo.getDate()).padStart(2, '0')}`;
+
+      let title = '';
+      let rowsHtml = '';
+
+      if (type === 'daily') {
+        title = `DAILY WORK REPORT (${td})`;
+        const list = db.work.filter(w => w.date === td);
+        rowsHtml = list.length ? list.map(w => `
+          <tr><td>${esc(w.date)}</td><td><strong>${esc(w.company)}</strong></td><td>${w.machines.map(m => `${esc(m.machine)}: ${esc(m.work)}`).join('<br/>')}</td></tr>
+        `).join('') : `<tr><td colspan="3">No work recorded for ${td}.</td></tr>`;
+      } else if (type === 'weekly') {
+        title = `WEEKLY WORK REPORT (${weekISO} to ${td})`;
+        const list = db.work.filter(w => w.date >= weekISO && w.date <= td);
+        rowsHtml = list.length ? list.map(w => `
+          <tr><td>${esc(w.date)}</td><td><strong>${esc(w.company)}</strong></td><td>${w.machines.map(m => `${esc(m.machine)}: ${esc(m.work)}`).join('<br/>')}</td></tr>
+        `).join('') : `<tr><td colspan="3">No work recorded in the last 7 days.</td></tr>`;
+      } else if (type === 'monthly') {
+        title = `MONTHLY WORK REPORT (${mKey})`;
+        const list = db.work.filter(w => (w.date || '').startsWith(mKey));
+        const uniqueClients = Array.from(new Set(list.map(x => x.company)));
+        rowsHtml = `
+          <tr><td colspan="3"><strong>Total Site Visits:</strong> ${list.length} | <strong>Unique Companies:</strong> ${uniqueClients.length} (${esc(uniqueClients.join(', '))})</td></tr>
+          ${list.map(w => `<tr><td>${esc(w.date)}</td><td><strong>${esc(w.company)}</strong></td><td>${w.machines.map(m => `${esc(m.machine)}: ${esc(m.work)}`).join('<br/>')}</td></tr>`).join('')}
+        `;
+      } else if (type === 'billing') {
+        title = `BILLING REMINDER REPORT (${mKey})`;
+        const companies = getMonthCompanies(mKey);
+        rowsHtml = companies.length ? companies.map(c => {
+          const done = !!db.billingDone[`${mKey}|${c}`];
+          return `<tr><td>${esc(mKey)}</td><td><strong>${esc(c)}</strong></td><td>${done ? 'Bill Created' : 'Bill Pending'}</td></tr>`;
+        }).join('') : `<tr><td colspan="3">No companies recorded for ${mKey}.</td></tr>`;
+      }
+
+      const wrap = document.getElementById('pdfExportArea');
+      wrap.innerHTML = `
+        <div class="pdf-top">
+          <div>
+            <h2>ARROW TECHNOLOGY</h2>
+            <p>Industrial Maintenance & Service Operations</p>
+          </div>
+          <div style="text-align:right;font-family:'Inter',sans-serif;font-size:11.5px;">
+            <strong>Ashokbhai:</strong> +91 91738 39389<br/>
+            <strong>Satishbhai:</strong> +91 90162 92660
+          </div>
+        </div>
+        <h3 style="margin:0 0 10px;font-family:'Inter',sans-serif;font-size:15px;">${esc(title)}</h3>
+        <table class="pdf-tbl">
+          <thead><tr><th style="width:18%;">Date / Month</th><th style="width:30%;">Company</th><th>Details / Status</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+
+      if (typeof html2pdf !== 'undefined') {
+        showToast('Generating PDF...');
+        html2pdf().set({
+          margin: 6,
+          filename: `ARROW_${type.toUpperCase()}_${td}.pdf`,
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(wrap).save().then(() => showToast('PDF Downloaded'));
+      } else {
+        window.print();
+      }
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ARROW_TECH_BACKUP_${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup Downloaded');
+    }
+
+    function refreshAll() {
+      updateKPIsAndAlerts();
+      renderCalls();
+      renderWork();
+      renderOrders();
+      renderFollowups();
+      renderBilling();
+    }
+
+    // Boot
+    document.getElementById('activeUserLabel').textContent = getUserRole();
+    refreshAll();
+    pullFromCloud(true);
+    setInterval(() => pullFromCloud(true), 12000);
+    setInterval(checkTimeReminders, 30000);
+    window.addEventListener('online', () => pullFromCloud(true));
+    window.addEventListener('offline', () => updateSyncUI(false, false));
+  </script>
+</body>
+</html>
